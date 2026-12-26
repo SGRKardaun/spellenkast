@@ -1,0 +1,5 @@
+.ww-taart { width: 130px; }
+.ww-taart svg { display: block; width: 100%; }
+.ww-tcat { text-align: center; font-weight: 600; margin: 8px 0 0; font-size: 1.15rem; }
+.ww-optie { min-height: 10vh; font-size: 1.4rem; }
+.ww-optie.fout { background: #ff8fa9; }

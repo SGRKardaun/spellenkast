@@ -1,0 +1,28 @@
+.ww-opzet { height: 100vh; padding: 4vh 4vw; display: grid; grid-gap: 3vh; grid-template-rows: auto 1fr auto auto; text-align: center; }
+.ww-opzet header h1 { font-size: 3.4vw; margin: 0; color: var(--goud); }
+.ww-opzet header p { font-size: 1.3rem; margin: 0; }
+.ww-spelers { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; }
+.ww-spelers > div { display: flex; flex-direction: column; align-items: center; margin: 1vh 1.8vw; font-size: 1.4rem; }
+.ww-spelers strong { margin: 8px 0; }
+.ww-midden { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ww-midden > * + * { margin-top: 3vh; }
+.ww-midden h1 { font-size: 3.6vw; line-height: 1.2; margin-bottom: 0; }
+.ww-radvak { position: relative; width: 58vh; height: 58vh; }
+.ww-taart svg { display: block; width: 100%; height: auto; }
+.ww-rad.draait { animation: ww-draai 3.2s cubic-bezier(.15, .7, .2, 1) both; }
+@keyframes ww-draai { from { transform: rotate(0); } to { transform: rotate(var(--eind)); } }
+.ww-wijzer { position: absolute; z-index: 2; top: -16px; left: 50%; margin-left: -18px; border: 18px solid transparent; border-top: 34px solid #fff; border-bottom: 0; }
+.ww-cat { font-size: 1.7rem; font-weight: 600; color: var(--kleur); margin-bottom: 0; }
+.ww-tijd { width: 100%; height: 16px; border-radius: 8px; background: rgba(0,0,0,.35); overflow: hidden; margin: 3vh 0 0; }
+.ww-tijd i { display: block; height: 100%; background: var(--kleur); transition: width .1s linear; }
+.ww-uitslag { font-size: 1.6rem; line-height: 16px; margin-bottom: 0; }
+.ww-opties { width: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 2vh; }
+.ww-opties button { cursor: pointer; color: #2a1747; background: #fff8ef; border: 0; border-radius: 20px; padding: 2.6vh 24px; font-size: 1.9vw; font-weight: 600; text-align: left; display: flex; align-items: center; }
+.ww-opties b { color: #6b3fd4; margin-right: 18px; }
+.ww-opties .goed { background: var(--mint); }
+.ww-opties .fout { background: #ff8fa9; }
+.ww-opties .uit { opacity: .4; }
+.ww-stand { display: flex; flex-direction: column; justify-content: center; }
+.ww-stand > div { display: grid; grid-template-columns: auto 1fr 8vh; grid-gap: 12px; align-items: center; padding: 8px 14px; margin-bottom: 1.2vh; border-radius: 18px; border: 3px solid transparent; background: rgba(255,255,255,.07); font-size: 1.25rem; }
+.ww-stand > .aan { border-color: var(--kleur); }
+.zl-winnaars .ww-taart { width: 14vh; margin-top: 12px; }

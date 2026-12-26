@@ -1,0 +1,2 @@
+.pj-tworp { display: grid; grid-gap: 10px; justify-items: center; margin-top: 12px; }
+.pj-nr { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--kleur); display: grid; place-items: center; margin-right: 14px; font-size: 1.5rem; }

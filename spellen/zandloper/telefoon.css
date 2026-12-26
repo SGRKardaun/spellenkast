@@ -1,0 +1,22 @@
+.zt-team { border: 2px solid var(--kleur); text-align: center; padding: 18px; }
+.zt-team h2 { color: var(--kleur); }
+.zt-leden { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+.zt-leden > div { display: flex; flex-direction: column; align-items: center; margin: 4px 10px; }
+.zt-niveaus { display: grid; grid-gap: 10px; }
+.zt-niveaus button { text-align: left; }
+.zt-niveaus strong { display: block; font-size: 1.15rem; }
+.zt-wacht { text-align: center; color: var(--goud); }
+.zt-groot { min-height: 70vh; display: grid; grid-gap: 16px; align-content: center; justify-items: center; text-align: center; font-size: 1.2rem; }
+.zt-groot h1 { font-size: 2.2rem; margin: 0; }
+.zt-groot p { margin: 0; }
+.zt-start { width: 200px; height: 200px; font-size: 2.2rem !important; margin-top: 10px; }
+.zt-tijd { position: relative; height: 56px; border-radius: 28px; overflow: hidden; background: rgba(0,0,0,.4); }
+.zt-tijd i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--goud); transition: width .1s linear; }
+.zt-tijd.haast i { background: var(--roze); }
+.zt-tijd b { position: relative; display: block; text-align: center; line-height: 56px; font-size: 1.8rem; text-shadow: 0 1px 6px #000a; }
+.zt-woorden { display: grid; grid-gap: 10px; }
+.zt-woorden p { text-align: center; margin: 0; }
+.zt-woord { color: #2a1747; background: #fff8ef; border: 0; border-radius: 20px; min-height: 12vh; padding: 8px 18px; font-size: 1.6rem; font-weight: 600; text-align: left; display: flex; align-items: center; overflow-wrap: anywhere; }
+.zt-woord b { margin-left: auto; font-size: 2rem; }
+.zt-woord.goed { background: var(--mint); }
+.zt-plaatje { font-size: 3rem; margin-right: 14px; line-height: 1; }

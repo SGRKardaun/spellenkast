@@ -1,0 +1,15 @@
+{
+  "name": "spellenkast",
+  "private": true,
+  "description": "Spellenkast voor het gezin: tv als speelbord, telefoons als spelers",
+  "scripts": {
+    "bouw": "node tools/bouw.js",
+    "start": "node tools/serve.js",
+    "test": "node --test tools/zandloper.test.mjs tools/weetwiel.test.mjs tools/pionnenjacht.test.mjs tools/imposter.test.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "esbuild": "^0.28.2",
+    "qrcode-generator": "^1.4.4"
+  }
+}

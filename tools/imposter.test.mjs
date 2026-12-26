@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+const b = await build({ entryPoints: [fileURLToPath(new URL('../spellen/imposter/regels.js', import.meta.url))], bundle: true, format: 'esm', write: false });
+const R = await import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].contents).toString('base64'));
+const L = n => [...'abcdefghij'].slice(0, n);
+const totStem = (n, imp) => { const s = R.nieuw(); R.begin(s, L(n), {}); s.imposters = imp; L(n).forEach(x => R.gezien(s, x)); for (let i = 0; i < n * 2; i++) R.hintGegeven(s); assert.equal(s.fase, 'stemmen'); return s; };
+test('aantal imposters volgt de groep', () => { for (const [n, k] of [[3, 1], [6, 1], [7, 2], [10, 2]]) { const s = R.nieuw(); R.begin(s, L(n), {}); assert.equal(s.imposters.length, k); } });
+test('goed geraden: alle anderen een punt', () => { const s = totStem(4, ['a']); for (const x of ['b', 'c', 'd']) R.stem(s, x, ['a']); R.stem(s, 'a', ['b']); assert.deepEqual(s.punten, { a: 0, b: 1, c: 1, d: 1 }); });
+test('fout of gelijk: imposter een punt', () => { const s = totStem(4, ['a']); R.stem(s, 'a', ['b']); R.stem(s, 'b', ['a']); R.stem(s, 'c', ['b']); R.stem(s, 'd', ['a']); assert.deepEqual(s.punten, { a: 1, b: 0, c: 0, d: 0 }); });
+test('twee imposters: alleen wie ontsnapt krijgt een punt', () => { const s = totStem(7, ['a', 'b']); for (const x of 'cdefg') R.stem(s, x, ['a', x === 'c' ? 'd' : 'c']); R.stem(s, 'a', ['c', 'd']); R.stem(s, 'b', ['c', 'd']); assert.equal(s.punten.a, 0); assert.equal(s.punten.b, 1); assert.equal(s.punten.c, 0); });
+test('niet op jezelf stemmen', () => { const s = totStem(3, ['a']); R.stem(s, 'a', ['a']); assert.equal(s.stemmen.a, undefined); });
+test('imposter en starter zijn eerlijk geloot', () => { const t = {}, st = {}; let samen = 0; for (let i = 0; i < 4000; i++) { const s = R.nieuw(); R.begin(s, L(4), {}); t[s.imposters[0]] = (t[s.imposters[0]] ?? 0) + 1; if (s.imposters[0] === R.aan(s)) samen++; } Object.values(t).forEach(x => assert.ok(x > 850 && x < 1150)); assert.ok(samen > 850 && samen < 1150); });
+test('weglopen', () => { const s = R.nieuw(); R.begin(s, L(5), {}); L(5).forEach(x => R.gezien(s, x)); const imp = s.imposters[0]; const on = s.deelnemers.find(x => x !== imp); R.syncSpelers(s, L(5).filter(x => x !== on), {}); assert.equal(s.fase, 'hints'); assert.equal(s.deelnemers.length, 4); R.syncSpelers(s, s.deelnemers.filter(x => x !== imp), {}); assert.equal(s.fase, 'kijken'); assert.equal(s.nr, 1); });

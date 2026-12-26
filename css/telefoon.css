@@ -1,0 +1,26 @@
+@import './stijl.css';
+@import './foto.css';
+@import '../spellen/zandloper/telefoon.css';
+@import '../spellen/weetwiel/telefoon.css';
+@import '../spellen/pionnenjacht/telefoon.css';
+@import '../spellen/imposter/telefoon.css';
+body { -webkit-user-select: none; user-select: none; }
+button { font-family: inherit; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.extern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; background: var(--nacht); }
+.midden { margin: 12vh 16px; }
+.pagina { max-width: 480px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); display: grid; grid-gap: 14px; }
+.titel { text-align: center; font-size: 1.8rem; margin: 6px 0; }
+.ik { display: grid; grid-template-columns: auto 1fr auto; grid-gap: 12px; align-items: center; font-size: 1.3rem; }
+.ik .avatar { --maat: 52px; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px; }
+.avatar.plus { background: none; border: 2px dashed var(--rand); box-shadow: none; }
+.foto-voorbeeld { display: grid; place-items: center; }
+.spelrij { color: inherit; text-align: left; display: grid; grid-template-columns: auto 1fr auto; grid-gap: 14px; align-items: center; padding: 14px 16px; border-radius: 22px; border: 3px solid transparent; background: rgba(255,255,255,.1); }
+.spelrij strong { display: block; font-size: 1.35rem; }
+.spelrij.gekozen { border-color: var(--goud); background: rgba(255,209,102,.16); }
+.spel-emoji { font-size: 50px; line-height: 1; }
+.aantal { font-size: 1.5rem; font-weight: 700; color: var(--goud); min-width: 1ch; }
+.uitleg { text-align: center; margin: 0; }
+.keuze-knop { font-size: 1rem; color: inherit; padding: 12px 14px; border-radius: 16px; border: 2px solid var(--rand); background: rgba(255,255,255,.06); }
+.keuze-knop.gekozen { border-color: var(--goud); background: rgba(255,209,102,.18); }

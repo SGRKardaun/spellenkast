@@ -1,0 +1,4 @@
+.it-kaart { width: 100%; min-height: 42vh; padding: 24px; border-radius: 28px; background: #fff8ef; color: #2a1747; display: grid; grid-gap: 8px; align-content: center; justify-items: center; }
+.it-kaart span { font-size: 90px; line-height: 1.1; }
+.it-kaart strong { font-size: 2.3rem; line-height: 1.2; overflow-wrap: anywhere; }
+.it-stem.gekozen { border-color: var(--goud); background: rgba(255,209,102,.25); }

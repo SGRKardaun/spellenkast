@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+const laad = async f => { const b = await build({ entryPoints: [fileURLToPath(new URL('../spellen/weetwiel/' + f, import.meta.url))], bundle: true, format: 'esm', write: false }); return import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].contents).toString('base64')); };
+const R = await laad('regels.js'), { VRAGEN } = await laad('vragen.js');
+const speel = (s, goed, g = {}) => { R.draai(s, 'kind', g, 0); R.toonVraag(s, 0); R.antwoord(s, goed ? s.vraag.goed : null); R.volgende(s); };
+test('vragen compleet', () => { let n = 0; for (const c of R.CATEGORIEEN) for (const [niv, l] of Object.entries(VRAGEN[c.id])) for (const q of l) { n++; assert.equal(q.fout.length, niv === 'kind' ? 2 : 3, q.v); assert.equal(new Set([q.goed, ...q.fout]).size, q.fout.length + 1, q.v); } assert.equal(n, 156); });
+test('winst pas aan het eind van de ronde, ook gedeeld', () => { const s = R.nieuw(['a', 'b']); s.lengte = 'kort'; R.begin(s, ['a', 'b']); for (let i = 0; i < 5; i++) speel(s, true); assert.equal(s.fase, 'klaar'); speel(s, true); assert.deepEqual(s.winnaars, ['a', 'b']); });
+test('nooit twee keer dezelfde categorie als punt', () => { const s = R.nieuw(['a']); s.lengte = 'lang'; R.begin(s, ['a']); for (let i = 0; i < 6; i++) speel(s, true); assert.equal(new Set(s.punten.a).size, 6); assert.equal(s.fase, 'einde'); });
+test('weglopen en instappen', () => { const s = R.nieuw(['a', 'b', 'c']); R.begin(s, ['a', 'b', 'c']); speel(s, true); R.syncSpelers(s, ['a', 'c']); assert.equal(R.aanBeurt(s), 'c'); R.syncSpelers(s, ['a', 'c', 'd']); assert.deepEqual(s.punten.d, []); R.syncSpelers(s, ['a', 'c']); assert.equal(R.aanBeurt(s), 'c'); });
