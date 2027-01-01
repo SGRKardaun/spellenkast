@@ -3,6 +3,7 @@
 @import '../spellen/weetwiel/tv.css';
 @import '../spellen/pionnenjacht/tv.css';
 @import '../spellen/imposter/tv.css';
+@import '../spellen/tekeniets/tv.css';
 body { overflow: hidden; height: 100vh; }
 button { font-family: inherit; }
 button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }

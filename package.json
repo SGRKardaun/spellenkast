@@ -5,7 +5,7 @@
   "scripts": {
     "bouw": "node tools/bouw.js",
     "start": "node tools/serve.js",
-    "test": "node --test tools/zandloper.test.mjs tools/weetwiel.test.mjs tools/pionnenjacht.test.mjs tools/imposter.test.mjs"
+    "test": "node --test tools/zandloper.test.mjs tools/weetwiel.test.mjs tools/pionnenjacht.test.mjs tools/imposter.test.mjs tools/tekeniets.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",

@@ -102,7 +102,7 @@ function render() {
   if (!staat) return melding('📺', 'Verbinden…', 'Staat de spellenkast open op het grote scherm?');
   document.body.classList.toggle('in-extern', !!spel?.raam);
   if (spel?.raam) { if (!spel.raam.isConnected) scherm(spel.raam); return; }
-  if (spel && staat.s) return scherm(spel.render());
+  if (spel && staat.s) { const n = spel.render(); if (app.childNodes.length !== 1 || app.firstChild !== n) scherm(n); return; }   // zelfde element laten staan, anders breekt een lijn af tijdens het tekenen
   const ik = profielen.get(mijnId), mij = staat.spelers.find(p => p.id === mijnId);
   if (!ikDoeMee()) return melding('👋', staat.spelers.length >= staat.max ? 'De kast zit vol' : 'Doe je mee?', 'Je bent nu geen speler.', h('button', { class: 'knop groot', onclick: meedoen }, 'Meedoen'));
   const keuze = staat.keuze && spelVan(staat.keuze), genoeg = keuze && staat.spelers.length >= keuze.min && staat.spelers.length <= keuze.max;

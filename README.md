@@ -28,4 +28,4 @@ Met `?lokaal` draait alles in één browser, zonder de echte database. Zet deze 
 `maakTv(ctx)` geeft `render()`, `voorTelefoon()`, `bericht(soort, data, spelerId)`, `spelersGewijzigd()` en `stop()` terug.
 `maakTelefoon(ctx)` geeft `staat(nieuw)`, `render()` en `stop()` terug. `ctx.klaar({ id, spelers })` bewaart de uitslag.
 
-Woorden van Zandloper aanvullen: `spellen/zandloper/woorden.js`.
+Woorden van Zandloper aanvullen: `spellen/zandloper/woorden.js`. Thema's van Teken iets: `spellen/tekeniets/themas.js`.

@@ -1,0 +1,64 @@
+.ti-teken { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; overscroll-behavior: none; background: var(--nacht);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.ti-teken [hidden] { display: none; }
+.ti-teken header { display: flex; flex-wrap: wrap; align-items: center; padding: 6px 8px; }
+.ti-teken header strong { order: 1; flex: 0 0 100%; margin-top: 5px; font-size: 1.05rem; line-height: 1.15; text-align: center; color: var(--goud); }
+.ti-teken header .knop { margin-left: 8px; }
+.ti-rond { width: 40px; height: 40px; flex: none; margin-right: 4px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: var(--tekst); font-size: 1.4rem; line-height: 1; }
+.ti-rond:disabled { opacity: .35; }
+.ti-tijd { font-variant-numeric: tabular-nums; }
+.ti-teken .ti-tijd { flex: 1; font-size: 1.5rem; text-align: center; }
+.ti-tijd.haast { color: var(--roze); }
+.ti-midden { position: relative; flex: 1; min-height: 0; min-width: 0; padding: 0 6px; display: flex; }
+.ti-vlak { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+.ti-papier { position: relative; flex: none; background: #fff; border-radius: 6px; overflow: hidden; }
+.ti-papier canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.ti-laag { pointer-events: none; }
+.gespiegeld .ti-papier::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed rgba(43,24,99,.35); pointer-events: none; }
+.ti-zoom { position: absolute; right: 12px; top: 6px; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--paars); color: var(--tekst); font-size: .95rem; }
+.ti-teken footer { padding: 6px 0 4px; }
+.ti-gereedschap { display: grid; grid-template-columns: repeat(8, 1fr); padding: 0 4px; }
+.ti-knop { min-width: 0; height: 46px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--tekst); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ti-knop span { font-size: 1.3rem; line-height: 1.2; }
+.ti-knop small { font-size: 11px; line-height: 1.2; white-space: nowrap; }
+.ti-knop.aan { background: var(--goud); color: #3a2300; }
+.ti-vormen { display: flex; justify-content: center; padding: 0 6px 6px; }
+.ti-vormknop { flex: 1; min-width: 0; max-width: 60px; height: 40px; padding: 0; margin: 0 2px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: var(--tekst); font-size: 1.25rem; }
+.ti-vormknop.breed { flex: none; width: 92px; max-width: none; font-size: .9rem; }
+.ti-vormknop.aan { background: var(--goud); color: #3a2300; }
+.ti-kleuren { display: flex; overflow-x: auto; padding: 7px 8px; scrollbar-width: none; }
+.ti-kleuren::-webkit-scrollbar { display: none; }
+.ti-kleur { flex: none; width: 34px; height: 34px; margin-right: 7px; padding: 0; border-radius: 50%; border: 2px solid rgba(255,255,255,.45); }
+.ti-kleur.aan { box-shadow: 0 0 0 2px var(--nacht), 0 0 0 5px var(--goud); }
+.ti-kleur.eigen { position: relative; overflow: hidden; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.ti-kleur.eigen input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; padding: 0; }
+.ti-schuiven { display: flex; align-items: center; padding: 0 10px; }
+.ti-schuiven label { flex: 1; min-width: 0; display: flex; align-items: center; margin-left: 12px; font-size: .85rem; }
+.ti-schuiven input { flex: 1; min-width: 0; width: 0; height: 34px; padding: 0; margin: 0 0 0 8px; border: 0; background: none; accent-color: var(--goud); }
+.ti-proef { width: 38px; height: 38px; flex: none; border-radius: 10px; background: #cfc8e6; display: grid; place-items: center; }
+.ti-proef i { border-radius: 50%; }
+/* Liggend of opengeklapt: gereedschap naast het papier. */
+@media (min-aspect-ratio: 4/5) {
+  .ti-teken { display: grid; grid-template: auto 1fr / 1fr minmax(290px, 36vw); }
+  .ti-teken header { grid-column: 1 / -1; }
+  .ti-teken header strong { order: 0; flex: 1; margin: 0 8px; }
+  .ti-teken .ti-tijd { flex: none; min-width: 2.3em; }
+  .ti-teken footer { overflow-y: auto; }
+  .ti-gereedschap { grid-template-columns: repeat(4, 1fr); }
+  .ti-kleuren { flex-wrap: wrap; }
+  .ti-kleur { margin-bottom: 7px; }
+  .ti-vormen { flex-wrap: wrap; }
+  .ti-vormknop { flex: 1 0 40px; margin-bottom: 4px; }
+}
+/* Kleine telefoon: gereedschap op één rij om te schuiven, dan blijft het papier groot. */
+@media (max-height: 620px) and (max-aspect-ratio: 4/5) {
+  .ti-gereedschap { display: flex; overflow-x: auto; }
+  .ti-knop { flex: none; width: 60px; }
+}
+.ti-voorbeeld { height: 38vh; border-radius: 8px; box-shadow: var(--schaduw); }
+.ti-sterren { display: flex; }
+.ti-sterren button { border: 0; background: none; padding: 0 3px; font-size: 17vw; line-height: 1; color: rgba(255,255,255,.22); }
+.ti-sterren button.aan { color: var(--goud); }
+@media (min-width: 420px) { .ti-sterren button { font-size: 72px; } }
+.knop.ti-nul { border-color: var(--goud); background: rgba(255,209,102,.25); }
+.ti-link { text-decoration: none; }

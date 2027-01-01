@@ -4,6 +4,7 @@
 @import '../spellen/weetwiel/telefoon.css';
 @import '../spellen/pionnenjacht/telefoon.css';
 @import '../spellen/imposter/telefoon.css';
+@import '../spellen/tekeniets/telefoon.css';
 body { -webkit-user-select: none; user-select: none; }
 button { font-family: inherit; touch-action: manipulation; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+const b = await build({ entryPoints: [fileURLToPath(new URL('../spellen/tekeniets/regels.js', import.meta.url))], bundle: true, format: 'esm', write: false });
+const R = await import('data:text/javascript;base64,' + Buffer.from(b.outputFiles[0].contents).toString('base64'));
+const L = ['a', 'b', 'c', 'd'];
+const teken = (ids = L) => { const s = R.nieuw(); R.begin(s, ids, []); R.startTekenen(s, ids, 0); return s; };
+const totStem = ids => { const s = teken(ids); (ids ?? L).forEach(x => R.lever(s, x)); assert.equal(s.fase, 'stemmen'); return s; };
+/** geef(van, maker) bepaalt de sterren; speelt alle tekeningen af. */
+const stemAf = (s, geef) => { while (s.fase === 'stemmen') { const m = R.aanDeBeurt(s); for (const v of R.stemmers(s)) R.stem(s, v, geef(v, m)); } };
+test('vijf minuten, en pas stemmen als alles binnen is', () => { const s = teken(); assert.equal(s.eind, 300000); R.lever(s, 'a'); R.lever(s, 'b'); R.verderTekenen(s, 'b'); R.lever(s, 'c'); R.lever(s, 'd'); assert.equal(s.fase, 'tekenen'); R.lever(s, 'b'); assert.equal(s.fase, 'stemmen'); assert.deepEqual([...s.volgorde].sort(), L); });
+test('hoogste score wint de ronde', () => { const s = totStem(); stemAf(s, (v, m) => (m === 'c' ? 5 : 2)); assert.equal(s.fase, 'uitslag'); assert.deepEqual(s.rondewinnaars, ['c']); assert.deepEqual(s.punten, { a: 0, b: 0, c: 1, d: 0 }); });
+test('niet op jezelf, en alleen 0 tot 5', () => { const s = totStem(), m = R.aanDeBeurt(s), v = R.stemmers(s)[0]; assert.equal(R.stem(s, m, 5), false); for (const x of [-1, 6, 2.5, '5', null]) assert.equal(R.stem(s, v, x), false); assert.equal(R.stem(s, v, 0), true); });
+test('gelijk: beiden winnen; alles nul: niemand', () => { let s = totStem(); stemAf(s, (v, m) => ('ab'.includes(m) ? 4 : 1)); assert.deepEqual([...s.rondewinnaars].sort(), ['a', 'b']); s = totStem(); stemAf(s, () => 0); assert.deepEqual(s.rondewinnaars, []); });
+test('tekening niet binnen: verder met de rest', () => { const s = teken(); R.lever(s, 'a'); R.lever(s, 'b'); R.tijdOp(s, 0); assert.equal(s.fase, 'inleveren'); R.naarStemmen(s); assert.equal(s.volgorde.length, 2); stemAf(s, () => 3); assert.equal(s.uitslag.length, 2); });
+test('niets binnen: uitslag zonder winnaar', () => { const s = teken(); R.tijdOp(s); R.naarStemmen(s); assert.equal(s.fase, 'uitslag'); assert.deepEqual(s.rondewinnaars, []); });
+test('weglopen', () => { let s = teken(); ['a', 'b', 'c'].forEach(x => R.lever(s, x)); R.syncSpelers(s, ['a', 'b', 'c']); assert.equal(s.fase, 'stemmen'); s = totStem(); const m = R.aanDeBeurt(s), [x, ...rest] = R.stemmers(s); rest.forEach(v => R.stem(s, v, 3)); assert.equal(R.aanDeBeurt(s), m); R.syncSpelers(s, L.filter(i => i !== x)); assert.notEqual(R.aanDeBeurt(s), m); s = teken(); R.syncSpelers(s, ['a', 'b']); assert.equal(s.fase, 'opzet'); });
+test('einde: meeste rondes, dan sterren', () => { const s = totStem(), g = []; s.rondes = 2; stemAf(s, (v, m) => ({ a: 5, b: 4, c: 1, d: 0 })[m]); R.volgende(s, L, g); assert.equal(s.fase, 'thema'); R.startTekenen(s, L); L.forEach(x => R.lever(s, x)); stemAf(s, (v, m) => ({ a: 1, b: 5, c: 1, d: 0 })[m]); R.volgende(s, L, g); assert.equal(s.fase, 'einde'); assert.deepEqual(s.winnaars, ['b']); });
+test("thema's herhalen pas als alles op is", () => { const g = [], n = new Set(); for (let i = 0; i < 45; i++) n.add(R.trekThema('gek', g)); assert.equal(n.size, 45); const laatst = g[44]; assert.notEqual(R.trekThema('gek', g), laatst); });

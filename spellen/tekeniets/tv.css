@@ -1,0 +1,52 @@
+.ti-vol { height: 100vh; justify-content: center; padding: 4vh 6vw; }
+.zl-midden .ti-thema { font-size: 8vw; line-height: 1.1; color: var(--goud); }
+.zl-midden .klein-thema { font-size: 4.6vw; }
+.ti-klok { font-size: 34vh; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ti-klok.haast { color: var(--roze); }
+.ti-lijst { position: relative; padding-top: 125%; background: #fff; border-radius: 10px; overflow: hidden; }
+.ti-lijst img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; }
+.ti-stem { height: 100vh; padding: 4vh 5vw; display: grid; grid-template-columns: 1fr auto; grid-gap: 5vw; align-items: center; }
+.ti-stem > .ti-lijst { order: 1; width: 73.6vh; padding-top: 92vh; }
+.ti-stem h1 { font-size: 4vw; line-height: 1.15; color: var(--goud); }
+.ti-stem .zl-sub, .ti-uitleg { margin-bottom: 2vh; }
+.ti-uitleg { font-size: 1.8vw; }
+.ti-stipjes { display: flex; flex-wrap: wrap; margin-bottom: 1vh; }
+.ti-stipjes i { font-style: normal; font-size: 6vh; line-height: 1; margin-right: 10px; color: rgba(255,255,255,.2); }
+.ti-stipjes i.aan { color: var(--goud); }
+.ti-stem .knop { margin-top: 3vh; }
+.ti-uitslag { height: 100vh; padding: 3vh 4vw; display: grid; grid-template-rows: auto 1fr auto; grid-gap: 2vh; text-align: center; }
+.ti-uitslag h1 { font-size: 3.4vw; margin: 0; }
+.ti-werken { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.ti-top, .ti-rest { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.ti-rest { max-width: 60vw; }
+.n2 + .ti-rest { max-width: 44vw; }
+.ti-rest.gelijk { max-width: 92vw; }
+.ti-werk { margin: 1vh 1vw; width: 26vh; }
+.ti-rest.veel .ti-werk { width: 16vh; margin: .7vh .8vw; }
+.ti-rest.gelijk.veel .ti-werk { width: 19vh; margin: .7vh 2vw; }
+.ti-top .ti-werk { width: 48vh; }
+.ti-top.n2 .ti-werk { width: 34vh; }
+.winnaar .ti-lijst { box-shadow: 0 0 0 6px var(--goud); }
+.ti-werk figcaption { display: flex; align-items: center; justify-content: center; margin-top: 1.2vh; font-size: 1.15rem; }
+.ti-werk figcaption strong { margin: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ti-werk figcaption b { color: var(--goud); white-space: nowrap; }
+.ti-top figcaption { font-size: 1.7rem; }
+.ti-rest.veel figcaption { flex-direction: column; margin-top: .6vh; line-height: 1.2; }
+.ti-rest.veel figcaption .avatar { display: none; }
+.ti-rest.veel figcaption strong { margin: 0; max-width: 100%; }
+.ti-galerij { display: flex; justify-content: center; }
+.ti-galerij .ti-werk { width: 28vh; }
+.ti-galerij figcaption { flex-direction: column; }
+.ti-galerij figcaption span { font-size: 1rem; color: var(--zacht); }
+.ti-eindstand { display: flex; flex-wrap: wrap; justify-content: center; max-width: 90vw; }
+.ti-eindstand > div { display: flex; align-items: center; margin: 6px 8px; padding: 8px 16px; border-radius: 16px; background: rgba(255,255,255,.07); font-size: 1.15rem; border: 2px solid transparent; }
+.ti-eindstand .win { border-color: var(--goud); }
+.ti-eindstand strong { margin: 0 10px; }
+.druk .ti-galerij .ti-werk { width: 20vh; }
+.druk .ti-eindstand > div { margin: 4px 6px; padding: 5px 12px; font-size: 1rem; }
+.ti-einde h1 { font-size: 4vw; }
+/* Licht voor trage tv's: niets beweegt, geen vervaging en geen schaduwen. */
+[data-spel='tekeniets'] { background: var(--nacht); }
+[data-spel='tekeniets'] .sterren { display: none; }
+[data-spel='tekeniets'] .kaart { backdrop-filter: none; box-shadow: none; }
+[data-spel='tekeniets'] .avatar, [data-spel='tekeniets'] .knop { box-shadow: none; transition: none; }
